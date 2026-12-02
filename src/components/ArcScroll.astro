@@ -22,7 +22,6 @@
 
 <style>
   :global(html) {
-    scroll-snap-type: y mandatory;
     overscroll-behavior-y: none;
   }
 
@@ -90,6 +89,11 @@
     }
   }
 
+  /* flat page has no arc line to make room for */
+  .arc-scroll:not(.enabled) {
+    --arc-item-left: calc((100% - var(--arc-item-width)) / 2);
+  }
+
   /* set per item by the script, 1 at mid-screen down to 0 at the fade length */
   @property --arc-focus {
     syntax: "<number>";
@@ -113,7 +117,7 @@
     align-items: flex-start;
   }
 
-  /* move snap points to sit right at the scroll edge */
+  /* centers the first and last items on screen at the scroll edges */
   .arc-scroll-items > :global(.arc-scroll-snap:first-child) {
     translate: 0 -50%;
   }
@@ -139,12 +143,6 @@
     width: var(--arc-item-width);
     margin-left: var(--arc-item-left);
     container-type: inline-size; /* lets item text scale with the item width (cqi) */
-    scroll-snap-align: center;
-  }
-
-  /* scroll snapping used on spacer instead */
-  .arc-scroll.enabled .arc-scroll-items :global(.arc-scroll-snap) {
-    scroll-snap-align: none;
   }
 
   .arc-scroll-items :global(.arc-scroll-item) {
@@ -176,16 +174,14 @@
     --arc-line-radius: calc(var(--arc-radius) - var(--arc-item-line-gap));
     --arc-line-focus-length: 15svh; /* distance from mid-screen the arc line stays at full opacity */
     --arc-line-fade-length: 45svh; /* distance from mid-screen where the arc line reaches unfocused opacity */
-    position: sticky; /* keeps the line at mid-screen on the flat page */
-    top: 50%;
-    height: 0;
+    display: none; /* flat page by default should hide arc */
   }
 
   .arc-scroll.enabled .arc-scroll-line {
+    display: block;
     position: absolute;
     /* fills the screen so the mask spans the whole visible line */
     inset: 0;
-    height: auto;
     mask-image: linear-gradient(
       rgb(0 0 0 / var(--arc-unfocused-opacity)) calc(var(--arc-middle) - var(--arc-line-fade-length)),
       #000 calc(var(--arc-middle) - var(--arc-line-focus-length)),
@@ -194,14 +190,9 @@
     );
   }
 
-  .arc-scroll.enabled .arc-scroll-line-svg,
-  .arc-scroll.enabled .arc-scroll-ticks {
-    top: var(--arc-middle);
-  }
-
   .arc-scroll-line-svg {
     position: absolute;
-    top: 50%;
+    top: var(--arc-middle);
     translate: 0 -50%;
     left: calc(var(--arc-item-left) - var(--arc-radius) - var(--arc-line-radius));
     width: calc(var(--arc-line-radius) * 2);
@@ -214,7 +205,7 @@
   /* sits at the arc center so the script can turn every tick at once */
   .arc-scroll-ticks {
     position: absolute;
-    top: 50%;
+    top: var(--arc-middle);
     left: calc(var(--arc-item-left) - var(--arc-radius));
   }
 
