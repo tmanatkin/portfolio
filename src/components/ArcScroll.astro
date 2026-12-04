@@ -52,7 +52,8 @@
     --arc-length: calc(var(--arc-radius) * var(--arc-angle));
     --arc-item-line-gap: min(5vw, 3.5rem); /* space between arc line and items */
     --arc-item-side-space: min(15vw, 10.5rem); /* space between screen edge and items */
-    --arc-item-width: min(100% - 2 * var(--arc-item-side-space), 55rem);
+    --arc-item-max-width: 55rem;
+    --arc-item-width: min(100% - 2 * var(--arc-item-side-space), var(--arc-item-max-width));
     --arc-item-left: calc((100% - var(--arc-item-width)) / 2);
     --arc-smallest-item-width-rem: 16.6; /* 320px screen arc item width, where fluid fonts reach their min */
     --arc-breakpoint-item-width-rem: 30; /* breakpoint screen arc item width, where fluid fonts reach their max */
@@ -79,6 +80,16 @@
         var(--arc-breakpoint-item-width-rem) * 1rem
       );
       --arc-item-left: max(var(--arc-item-side-space), (100% - var(--arc-item-width)) / 2);
+    }
+  }
+
+  /* short medium (landscape phones) */
+  @media (40rem <= width < 70rem) and (height < 30rem) {
+    .arc-scroll {
+      --arc-item-width: min(
+        100% - var(--arc-item-side-space) - var(--arc-item-min-right-space),
+        var(--arc-item-max-width)
+      );
     }
   }
 
