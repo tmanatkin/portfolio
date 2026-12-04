@@ -68,8 +68,8 @@ const { name, role, email } = profile.data;
     }
   }
 
-  /* short medium (landscape phones) */
-  @media (40rem <= width < 70rem) and (height < 30rem) {
+  /* short */
+  @media (width < 70rem) and (height < 30rem) {
     .header img {
       max-width: min(var(--arc-breakpoint-item-width-rem) * 1rem, (100svh - 14rem) * 5.2);
     }

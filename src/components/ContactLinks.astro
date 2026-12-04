@@ -94,8 +94,8 @@ const { links, email } = Astro.props;
   }
 
   /* medium */
-  /* excludes short medium (landscape phones) */
-  @media (width < 40rem), (width < 70rem) and (height >= 30rem) {
+  /* excludes short */
+  @media (width < 70rem) and (height >= 30rem) {
     /* email sits on its own line */
     .contact-links li:last-child {
       flex-basis: 100%;

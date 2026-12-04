@@ -112,8 +112,8 @@ const { name, description, highlight, repo, website, stack, image } = project.da
   }
 
   /* medium */
-  /* excludes short medium (landscape phones)  */
-  @media (width < 40rem), (width < 70rem) and (height >= 30rem) {
+  /* excludes short */
+  @media (width < 47rem), (width < 70rem) and (height >= 30rem) {
     .project {
       flex-direction: column;
       gap: 1.25rem;
@@ -127,6 +127,13 @@ const { name, description, highlight, repo, website, stack, image } = project.da
     .project-body {
       flex-grow: 1;
       width: auto;
+    }
+  }
+
+  /* short narrow */
+  @media (width < 47rem) and (height < 30rem) {
+    .project img {
+      display: none;
     }
   }
 
