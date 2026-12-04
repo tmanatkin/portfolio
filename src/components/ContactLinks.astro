@@ -10,15 +10,13 @@ const { links, email } = Astro.props;
 ---
 
 <ul class="contact-links icon-links fluid-font" aria-label="Links" role="list">
-  {
-    links.map((link) => (
-      <li>
-        <a class="icon-link" href={link.data.url} style={`--icon: url("${link.data.icon.src}")`}>
-          <span>{link.data.label}</span>
-        </a>
-      </li>
-    ))
-  }
+  {links.map((link) => (
+    <li>
+      <a class="icon-link" href={link.data.url} style={`--icon: url("${link.data.icon.src}")`}>
+        <span>{link.data.label}</span>
+      </a>
+    </li>
+  ))}
   <li>
     <button class="contact-links-email" type="button" data-email={email} aria-label={`Copy email ${email}`}>
       <span>{email}</span>

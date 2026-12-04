@@ -22,19 +22,23 @@ const projects = (await getCollection("projects")).sort(byPosition);
 
 <Layout>
   {/* fetch css mask icons early for links to prevent any loading delay */}
-  {links.map((link) => <link slot="head" rel="preload" as="image" href={link.data.icon.src} crossorigin="anonymous" />)}
+  {links.map((link) => (
+    <link slot="head" rel="preload" as="image" href={link.data.icon.src} crossorigin="anonymous" />
+  ))}
   <ArcScroll>
-    <ArcScrollSnap><Header profile={profile} links={links} skills={skills} /></ArcScrollSnap>
+    <ArcScrollSnap>
+      <Header profile={profile} links={links} skills={skills} />
+    </ArcScrollSnap>
     <main>
-      {
-        projects.map((project) => (
-          <ArcScrollSnap>
-            <Project project={project} />
-          </ArcScrollSnap>
-        ))
-      }
+      {projects.map((project) => (
+        <ArcScrollSnap>
+          <Project project={project} />
+        </ArcScrollSnap>
+      ))}
     </main>
-    <ArcScrollSnap><Footer profile={profile} links={links} /></ArcScrollSnap>
+    <ArcScrollSnap>
+      <Footer profile={profile} links={links} />
+    </ArcScrollSnap>
   </ArcScroll>
 </Layout>
 

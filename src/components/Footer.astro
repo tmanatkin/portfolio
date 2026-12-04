@@ -21,8 +21,12 @@ const updatedText = updated.toLocaleDateString("en-US", { month: "short", year: 
     <ContactLinks links={links} email={email} />
   </div>
   <p class="footer-source">
-    <span>Updated <time datetime={updated.toISOString()}>{updatedText}</time></span>
-    <a class="icon-link repo-link" href={repo} aria-label="Portfolio Repo"><span>Repo</span></a>
+    <span>
+      Updated <time datetime={updated.toISOString()}>{updatedText}</time>
+    </span>
+    <a class="icon-link repo-link" href={repo} aria-label="Portfolio Repo">
+      <span>Repo</span>
+    </a>
   </p>
 </footer>
 

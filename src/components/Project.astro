@@ -23,7 +23,9 @@ const { name, description, highlight, repo, website, stack, image } = project.da
     </div>
     <div class="project-meta">
       <ul class="project-stack tag-list fluid-font" aria-label="Tech stack" role="list">
-        {stack.map((item) => <li>{item}</li>)}
+        {stack.map((item) => (
+          <li>{item}</li>
+        ))}
       </ul>
       <ul class="project-links icon-links fluid-font" aria-label="Links" role="list">
         <li>
@@ -31,15 +33,13 @@ const { name, description, highlight, repo, website, stack, image } = project.da
             <span>Repo</span>
           </a>
         </li>
-        {
-          website && (
-            <li>
-              <a class="icon-link website-link" href={website} aria-label={`${name} Website`}>
-                <span>Website</span>
-              </a>
-            </li>
-          )
-        }
+        {website && (
+          <li>
+            <a class="icon-link website-link" href={website} aria-label={`${name} Website`}>
+              <span>Website</span>
+            </a>
+          </li>
+        )}
       </ul>
     </div>
   </div>
