@@ -19,16 +19,17 @@ const { links, email } = Astro.props;
   ))}
   <li>
     <button class="contact-links-email" type="button" data-email={email} aria-label={`Copy email ${email}`}>
-      <span>{email}</span>
+      <span>
+        {email.split("@")[0]}@<wbr />
+        {email.split("@")[1]}
+      </span>
     </button>
   </li>
 </ul>
 
 <style>
   .contact-links-email {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.15em;
+    text-align: start;
     letter-spacing: -0.025em;
     padding: 0;
     border: none;
@@ -58,9 +59,9 @@ const { links, email } = Astro.props;
 
   /* masked instead of <img> so the icon follows the text color */
   .contact-links-email::after {
-    content: "";
-    width: 1em;
-    height: 1em;
+    content: "\2060"; /* word joiner prevents wrapping before the icon */
+    padding-left: 1em; /* icon width */
+    margin-left: 0.15em;
     background-color: currentColor;
     mask: url("../assets/icons/ph--copy-bold.svg") center / contain no-repeat;
   }
