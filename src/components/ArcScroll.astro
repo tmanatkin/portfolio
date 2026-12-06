@@ -220,7 +220,8 @@
     overflow: visible; /* prevent stroke from being clipped */
     fill: none;
     stroke: var(--color-primary);
-    stroke-width: 3px;
+    stroke-width: 2px;
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-primary) 60%, transparent));
   }
 
   /* sits at the arc center so the script can turn every tick at once */
@@ -236,7 +237,7 @@
 
   /* placed by the script with a rotate and translate out from the arc center */
   .arc-scroll-ticks :global(.arc-scroll-tick) {
-    --tick-width: 1.5px;
+    --tick-width: 0.75px;
     --tick-length: 8px;
     position: absolute;
     top: calc(var(--tick-width) / -2); /* centers the tick on its angle */
@@ -247,10 +248,11 @@
   }
 
   .arc-scroll-ticks :global(.arc-scroll-tick.major) {
-    --tick-width: 2px;
+    --tick-width: 1px;
     --tick-length: 15px;
     width: var(--tick-length);
     background-color: var(--color-primary-light);
+    box-shadow: 0 0 4px color-mix(in srgb, var(--color-primary-light) 60%, transparent);
   }
 </style>
 
