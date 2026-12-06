@@ -93,8 +93,18 @@
     }
   }
 
+  /* short narrow */
+  @media (width < 47rem) and (height < 30rem) {
+    .arc-scroll {
+      --arc-smallest-item-width-rem: 29.4; /* 568px screen arc item width, where fluid fonts reach their min */
+      --arc-breakpoint-item-width-rem: 34; /* widest arc item where every phone keeps the same line breaks, where fluid fonts reach their max */
+      --arc-item-max-width: calc(var(--arc-breakpoint-item-width-rem) * 1rem);
+    }
+  }
+
   /* small */
-  @media (width < 40rem) {
+  /* excludes short */
+  @media (width < 40rem) and (height >= 30rem) {
     .arc-scroll {
       --arc-breakpoint-item-width-rem: 20;
     }
